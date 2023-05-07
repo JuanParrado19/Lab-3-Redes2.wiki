@@ -1,1 +1,21 @@
-Welcome to the Lab-3-Redes2 wiki!
+# PROCEDIMIENTO
+
+## 1
+## 2
+## 3
+## 4
+## 5
+## 6
+## 7
+
+
+# RESULTADOS Y ANALISIS
+
+## 1
+## 2
+## 3
+
+
+# CONCLUSIONES
+
+# REFERENCIAS
