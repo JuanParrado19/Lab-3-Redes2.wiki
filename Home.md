@@ -19,7 +19,7 @@ Al filtrar por protocolo HTTPs y el HTTP usamos el puerto por el que se accede a
 Para la ubicación de los filtros los pusimos en los routers de cada país (R1_BOG, R1_ESP), tienen un vector para indicar si son de salida o de entrada en este caso los dos son de salida, además de la interfaz donde se ubica. 
 Podemos observar esto en la siguiente figura: 
 
-<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229961300-4fd158bd-9af4-4b2a-bc21-b4537c78ff91.png">
+<img width="897" alt="image" src="https://user-images.githubusercontent.com/88839008/236710613-b05ef2c4-0bc0-46e7-a005-8f2a174b3742.png">
 
 Para el R1 requerimos que solo unos paquetes de Ingeniería no lleguen al router si son por el puerto 80, por lo que se configura de la siguiente forma.
 `ipv6 access-list ING_HTTP`
