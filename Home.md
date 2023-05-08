@@ -5,6 +5,7 @@
 Para que solo los departamentos de tecnología y vicepresidencia tengan acceso a gestionar su respetivo router mediante SNMP, primeramente, se debe configurar el servicio SNMP en cada router de borde de sus intranets, los cuales son: “R1_BOG” y “R1_ESP”, al configurarlos se escribe los siguientes 2 comandos:
 
 snmp-server community read RO
+
 snmp-server community write RW
 
 Aquí, como se puede observar se crea una comunidad con la palabra característica “read” la cual podrá solamente leer los datos del router, y aparte de eso se crea una comunidad con la palabra “write”, esta comunidad será capaz de leer y escribir los datos o configuraciones del router.
