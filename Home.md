@@ -102,6 +102,35 @@ Por ultimo se asigna esta ACL al puerto se0/0/0 de salida.
 `ipv6 traffic-filter FILTRO_ESP out`
 ## 5
 ## 6
+Para validar el servicio de SNMP desde 2 diferentes computadores de diferentes vlans, en las 2 diferentes intranets, se tratarán de realizar la conexión con el servicio y se presentarán los resultados:
+Intranet España, Pc 5:
+
+![image](https://user-images.githubusercontent.com/63116950/236712330-e48f984e-dd01-40b4-b68c-94cda8b5edde.png)
+
+
+Este Pc no debería tener acceso al servicio de SNMP, y como se puede observar en la imagen no tiene acceso a este servicio al no ser parte de la vlan a la cual le corresponde el manejo de esta intranet.
+
+Intranet España, Pc 6:
+
+![image](https://user-images.githubusercontent.com/63116950/236712347-55abcc4e-cc86-4438-a685-31deb3a894d1.png)
+
+ 
+Este Pc al si pertenecer a la vlan de vicepresidencia si es capaz de acceder al servicio de SNMP del router de su intranet y realizar cambios si es necesario.
+
+Intranet Bogota, Pc 1:
+
+![image](https://user-images.githubusercontent.com/63116950/236712359-1ab5f8c0-63c6-4d01-b6fd-01bc965b2ad8.png)
+
+ 
+Este pc, no hace parte de la vlan de tecnología la cual es la única con los permisos para realizar cambios en esta red, por lo cual no puede acceder a este servicio.
+
+Intranet Bogotá, Pc 2:
+
+![image](https://user-images.githubusercontent.com/63116950/236712374-295fcfea-6b2f-446e-90ec-f0ac3b89930a.png)
+
+ 
+Este pc como si forma parte de la vlan de tecnología si puede acceder al servicio SNMP y realizar cambios a su red si es necesario.
+
 ## 7
 
 
