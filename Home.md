@@ -3,17 +3,26 @@
 ## 1
 ### a
 Para que solo los departamentos de tecnología y vicepresidencia tengan acceso a gestionar su respetivo router mediante SNMP, primeramente, se debe configurar el servicio SNMP en cada router de borde de sus intranets, los cuales son: “R1_BOG” y “R1_ESP”, al configurarlos se escribe los siguientes 2 comandos:
+
 snmp-server community read RO
 snmp-server community write RW
 
 Aquí, como se puede observar se crea una comunidad con la palabra característica “read” la cual podrá solamente leer los datos del router, y aparte de eso se crea una comunidad con la palabra “write”, esta comunidad será capaz de leer y escribir los datos o configuraciones del router.
+
 Después de crear estas comunidades SNMP en cada uno de los router se procedió a crear unos ACL para poder bloquear el tráfico de solicitudes por puerto (UDP), específicamente los puertos 161 y 162, como se mostrará en los siguientes comandos para la intranet ubicada en Bogotá:
+
 ipv6 access-list BLOCK-SNMP
- deny udp 2001:1200:A5:1::/64 any eq 161
- deny udp 2001:1200:A5:1::/64 any eq 162
+
+deny udp 2001:1200:A5:1::/64 any eq 161
+
+deny udp 2001:1200:A5:1::/64 any eq 162
+
 Como se observa se denegó el envió de informacion por medio de UDP para toda la porción de red 2001:1200:A5:1::/64 lo que corresponde a la vlan de ING para este caso de la intranet de Bogotá, y se permite el resto del tráfico con:
+
 permit ipv6 any any
+
 Después de crear este ACL, nos dirigimos a la interface fa0/1.50 la cual corresponde a la vlan de ING y se coloca este comando para asignar este ACL a la interface correspondiente de la vlan de ING:
+
 ipv6 traffic-filter BLOCK-SNMP in
 
 Para el caso de la intranet de España se realizará el mismo proceso pero realizando los cambios correspondientes a sus direcciones ipv6 como lo es 2001:1200:B5:1::/64 como la porción de red correspondiente a la vlan de tesorería.
