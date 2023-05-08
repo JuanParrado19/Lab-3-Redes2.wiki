@@ -138,7 +138,50 @@ Este pc como si forma parte de la vlan de tecnología si puede acceder al servic
 
 ## 1
 ## 2
-## 3
+## 3. Análisis bidireccional
+
+Para el flujo bidireccional nos apoyamos de DPU complejos, en estos podíamos hacer un DPU hacia HTTP, o HTTPS dándonoslo la posibilidad de usar el modo simulación con DPUs en IPV6 con los puertos específicos, para esto debíamos especificar la dirección del servidor y la dirección del PC 1 o 2. 
+
+### PC 2 ~ Puerto 80 (HTTP)
+
+<img width="141" alt="image" src="https://user-images.githubusercontent.com/88839008/229963994-83e18945-bbd5-4150-ab37-8c2d5773702d.png">
+
+Podemos ver como los paquetes viajan satisfactoriamente al R1, continúan al Switch para finalmente llegar al server, de acá salen devuelta al PC, dándole acceso a la Pagina web. Ya que se hicieron “pings” a la dirección IPV6, no vemos ninguna interacción con el DNS.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964024-4abb5c6b-59df-44c8-88e3-d04a1499cade.png">
+
+<img width="89" alt="image" src="https://user-images.githubusercontent.com/88839008/229964033-e5d974f8-cfa6-45d7-addb-0869650ab1d8.png">
+
+### PC 2 ~ Puerto 443 (HTTPS)
+
+Vemos el mismo funcionamiento por HTTPS, ya que el PC2 hace parte de la VLAN Tecnología, donde tiene acceso por cualquiera de los puertos, por lo que el 443 también funciona. 
+
+<img width="169" alt="image" src="https://user-images.githubusercontent.com/88839008/229964186-495b557c-7eab-49c7-8b6c-e179be3eb715.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964265-068b4a92-9da7-4cc2-9d6f-a91769c31978.png">
+
+### PC 5 ~ Puerto 80 (HTTP)
+
+<img width="212" alt="image" src="https://user-images.githubusercontent.com/88839008/229964370-1496da11-d1b9-4d18-9d3a-7f330a73cc15.png">
+
+Creamos un PDU con las misma bases del anterior solo que desde el PC5, por lo que su dirección IPv6 cambia.
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964395-062a472e-466c-4e2d-9a57-a25fa0d08012.png">
+
+En este caso vemos que el paquete llega al Router de España, con intenciones de salir, pero la dirección del PC5 hace parte de la subred Tesoreria, por lo que esta no tiene acceso al servidor web por el puerto 80, solo por el puerto 443.
+
+<img width="104" alt="image" src="https://user-images.githubusercontent.com/88839008/229964424-f2f2e205-08dc-43b8-8a58-c7d7a81b1fe2.png">
+
+### PC 5 ~ Puerto 443 (HTTPS)
+
+<img width="185" alt="image" src="https://user-images.githubusercontent.com/88839008/229964467-7cb7a5c2-19cb-4f91-bd1b-a3b8486d5c25.png">
+
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/88839008/229964480-ac73db74-b53a-402f-8492-4875c3b3ff9b.png">
+
+Podemos ver el DPU para este caso, y vemos como este ha sido el que ha generado más tráfico, ya que el paquete sale, llega al R1_ESP, donde este le permite seguir a ISP, en recuadro morado todo eso lo que ocurre detrás de ISP mediante IPv4 acá el proceso funciona por tunneling, ya que usa las dos versiones de IP al mismo tiempo, además dentro debe estar funcionando por protocolos de enrutamiento como EIGRP y OSPF redistribuidos, ya que toma el camino de Florida se intuye que es EIGRP, sale de ISP para llegar al router de Bogotá y finalmente al server, ahora repite todo el proceso devuelta, y llega al PC5 sin ninguna complicación.
+
+<img width="83" alt="image" src="https://user-images.githubusercontent.com/88839008/229964500-9674bf6f-ca94-45f5-858c-8861a0d52dbb.png">
+
 
 
 # CONCLUSIONES
