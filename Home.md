@@ -31,8 +31,30 @@ Para el caso de la intranet de España se realizará el mismo proceso pero reali
 ### b
 ## 2
 ## 3
+Para verificar la configuración de la creación correcta del servicio SNMP nos fijamos en la configuración antes mencionada, pero igual demostrada en la siguiente imagen:
+ 
+![image](https://user-images.githubusercontent.com/63116950/236712045-7b8b0f07-0380-46af-9246-5b543519e533.png)
+
+Esto como ejemplo en el router 1 de Bogotá se tienen las configuraciones de las comunidades del servicio SNMP. Ahora se adjuntarán pruebas de la conexión de un Pc de la vlan de tecnología hacia este router:
+
+![image](https://user-images.githubusercontent.com/63116950/236712061-189fe1ef-2be2-4bbf-86b3-43a3e205e870.png)
+
+ 
+Como se puede observar en la imagen se realiza la conexión hasta la direccion ipv6 de la vlan 99 del router, que es su default gateway. En este caso se hizo una operación tipo “get” del nombre del router, y la respuesta fue afirmativa. Ahora se realizará una operación del tipo “set”:
+
+![image](https://user-images.githubusercontent.com/63116950/236712074-88ef3290-40b7-4fdc-8374-4307ab262ea5.png)
+ 
+
+Como se puede observar el servicio de “set” fue correcto y se realizo un cambio al nombre del router que es tipo OctectString.
+
+Como último ejemplo se mostrará un “get” desde un Pc en la intranet para su router de borde llamado “R1_ES”:
+
+![image](https://user-images.githubusercontent.com/63116950/236712096-15b33cf2-5fc1-4dc7-b8c5-0f9da80a88fa.png)
+
+Como se puede observar el servicio de “get” fue correcto.
+
 ## 4
-### 4. Access Control List (ACL)
+Access Control List (ACL)
 
 Para la topología presentada podíamos usar de varios opciones de filtros de paquetes:
 * Prefix-List: filtra a partir de una lista de prefijos basándose en un dirección de origen o destino.
