@@ -137,8 +137,7 @@ Este pc como si forma parte de la vlan de tecnología si puede acceder al servic
 # RESULTADOS Y ANALISIS
 
 ## 1
-## 2
-## 3. Análisis bidireccional
+## 2. Análisis bidireccional con el servidor web (Puertos 80 y 443)
 
 Para el flujo bidireccional nos apoyamos de DPU complejos, en estos podíamos hacer un DPU hacia HTTP, o HTTPS dándonoslo la posibilidad de usar el modo simulación con DPUs en IPV6 con los puertos específicos, para esto debíamos especificar la dirección del servidor y la dirección del PC 1 o 2. 
 
@@ -182,6 +181,51 @@ Podemos ver el DPU para este caso, y vemos como este ha sido el que ha generado 
 
 <img width="83" alt="image" src="https://user-images.githubusercontent.com/88839008/229964500-9674bf6f-ca94-45f5-858c-8861a0d52dbb.png">
 
+
+## 3. Análisis bidireccional con SNMP
+Para el análisis bidireccional de los mensajes SNMP usaremos del PC1 (Ingeniería) y el PC6 (Tesorería), de los cuales el primero no cuenta con acceso a SNMP mientras que el segundo si, o sea Tesorería. 
+
+### PC 1 Get y Set
+Para la demostración usaremos el get, a este en su interfaz desde MIB Browser debemos de especificar la dirección del Router, por ser el PC1 es el Router 1 Bogota, luego buscamos algúna variable MIB de nuestro interés y la seleccionamos, en nuestro caso usaremos el nombre del dispositivo.
+
+<img width="953" alt="Pasted Graphic 1" src="https://user-images.githubusercontent.com/88839008/236729713-a449e848-a766-431a-8d3d-29e6e8c51679.png">
+
+<img width="725" alt="Pasted Graphic 3" src="https://user-images.githubusercontent.com/88839008/236729746-aef2b399-4ea8-4729-878e-174f36c6d0be.png">
+<img width="125" alt="Pasted Graphic 5" src="https://user-images.githubusercontent.com/88839008/236729757-8a4c927c-cf7c-4bf5-8381-4c5df8d94506.png">
+
+ 
+ Como podemos ver, en el momento en el que le damos get, el paquete viaja hasta el router, pero el Access List detecta que este no tiene acceso por ese puerto y lo devuelve sin ninguna información de la requerida. Si intentamos hacer un set cambiando cualquier valor obtendremos exactamente el mismo resultado. 
+
+### PC 6 Get y Set
+Se plantea el mismo esquema para el Get de esta Intranet, le damos la dirección del Router de España y nos basamos en la misma variable MIB del nombre, tal y como se ve en la figura. 
+
+<img width="977" alt="Pasted Graphic 6" src="https://user-images.githubusercontent.com/88839008/236730082-1c57b762-5bbd-44d3-bea6-d86a2db68880.png">
+
+
+En este caso vemos que durante todo el proceso que conlleva el tráfico de este, se mantiene como SNMP y en la entrada del ACL no hay ninguna interrupción ya que este si tiene acceso al Router.
+
+<img width="837" alt="Pasted Graphic 7" src="https://user-images.githubusercontent.com/88839008/236730095-184ce6d3-1667-47d9-bd52-149b0a304c76.png">
+<img width="136" alt="Pasted Graphic 9" src="https://user-images.githubusercontent.com/88839008/236730105-5c22d565-324a-4443-884d-28f67b6613ca.png">
+
+Finalmente le devuelve el mismo paquete pero con la información requerida y una vez llega devuelta al PC6, este se la muestra en la interfaz grafica.
+
+<img width="977" alt="Pasted Graphic 8" src="https://user-images.githubusercontent.com/88839008/236730190-8c1cdedb-c34f-4b15-bf32-0cf35b5a859e.png">
+
+
+Ahora repitamos el proceso solo que con el get Con este al arreglar el Set le definimos que seguiremos manejando un String de Octeto y el valor lo cambiamos de R1_ESP a R1_ESP_PRUEBA como se muestra en la figura.
+
+<img width="451" alt="Pasted Graphic 10" src="https://user-images.githubusercontent.com/88839008/236730216-0b88b512-5073-4a51-a159-7384c6549a83.png">
+
+Ocurre el mismo trayecto que con el Get, y tambien lo acepta sin problema alguno, y al llegar vemos como el value cambio, pero la forma como comprobamos es yendo a la CLI del router y dando enter, desde aca vemos los cambios realizados al Router.
+ 
+
+<img width="839" alt="Pasted Graphic 11" src="https://user-images.githubusercontent.com/88839008/236729880-ce35fa8f-3b4a-4728-b2ba-c8bc8b08ab00.png">
+
+<img width="812" alt="desconocido" src="https://user-images.githubusercontent.com/88839008/236730356-68dcaafb-a608-4fab-88e3-9c29dec129a9.png">
+
+
+### PC2 y PC5
+De esta forma se comprueba el uso de SNMP y los filtros de accesos en funcionamiento con relación a los requerimientos del laboratorio. Ahora dejaremos demostraciones del funcionamiento del PC2 en la Red de Bogotá y el cómo no funciona el PC5 de España.
 
 
 # CONCLUSIONES
