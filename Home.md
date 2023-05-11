@@ -1,7 +1,7 @@
 # PROCEDIMIENTO
 
-## 1
-### a
+## 1. Modificaciones
+### a SNPM
 Para que solo los departamentos de tecnología y vicepresidencia tengan acceso a gestionar su respetivo router mediante SNMP, primeramente, se debe configurar el servicio SNMP en cada router de borde de sus intranets, los cuales son: “R1_BOG” y “R1_ESP”, al configurarlos se escribe los siguientes 2 comandos:
 
 snmp-server community read RO
@@ -28,9 +28,9 @@ ipv6 traffic-filter BLOCK-SNMP in
 
 Para el caso de la intranet de España se realizará el mismo proceso pero realizando los cambios correspondientes a sus direcciones ipv6 como lo es 2001:1200:B5:1::/64 como la porción de red correspondiente a la vlan de tesorería.
 
-### b
-## 2
-## 3
+### b IPsec VPN
+## 2 Servicios Adicionales
+## 3 Validaciones SNMP
 Para verificar la configuración de la creación correcta del servicio SNMP nos fijamos en la configuración antes mencionada, pero igual demostrada en la siguiente imagen:
  
 ![image](https://user-images.githubusercontent.com/63116950/236712045-7b8b0f07-0380-46af-9246-5b543519e533.png)
@@ -53,7 +53,10 @@ Como último ejemplo se mostrará un “get” desde un Pc en la intranet para s
 
 Como se puede observar el servicio de “get” fue correcto.
 
-## 4
+## 4 Validaciones IPsec VPN
+
+## 5 Conectividad Intranets
+
 Access Control List (ACL)
 
 Para la topología presentada podíamos usar de varios opciones de filtros de paquetes:
@@ -100,8 +103,7 @@ Por ultimo se asigna esta ACL al puerto se0/0/0 de salida.
 `int se0/0/0`
 
 `ipv6 traffic-filter FILTRO_ESP out`
-## 5
-## 6
+## 6 Validaciones SNMP
 Para validar el servicio de SNMP desde 2 diferentes computadores de diferentes vlans, en las 2 diferentes intranets, se tratarán de realizar la conexión con el servicio y se presentarán los resultados:
 Intranet España, Pc 5:
 
@@ -131,12 +133,12 @@ Intranet Bogotá, Pc 2:
  
 Este pc como si forma parte de la vlan de tecnología si puede acceder al servicio SNMP y realizar cambios a su red si es necesario.
 
-## 7
+## 7 Documentación Configuraciones
 
 
 # RESULTADOS Y ANALISIS
 
-## 1
+## 1 Análisis para el correcto funcionamiento de la red empresarial
 ## 2. Análisis bidireccional con el servidor web (Puertos 80 y 443)
 
 Para el flujo bidireccional nos apoyamos de DPU complejos, en estos podíamos hacer un DPU hacia HTTP, o HTTPS dándonoslo la posibilidad de usar el modo simulación con DPUs en IPV6 con los puertos específicos, para esto debíamos especificar la dirección del servidor y la dirección del PC 1 o 2. 
