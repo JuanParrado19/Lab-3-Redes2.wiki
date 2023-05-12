@@ -29,6 +29,32 @@ ipv6 traffic-filter BLOCK-SNMP in
 Para el caso de la intranet de España se realizará el mismo proceso pero realizando los cambios correspondientes a sus direcciones ipv6 como lo es 2001:1200:B5:1::/64 como la porción de red correspondiente a la vlan de tesorería.
 
 ### b IPsec VPN
+Inicialmente se deben configurar de las un tunel VPN que use del protocolo Ipsec, aunque para la configuración de este se deben configurar algunos servicios externos,  en este caso lo que estamos buscando es que los paquetes de datos se encapsulen en paquetes IPsec, que contienen encabezados y cargas útiles cifrados y autenticados. Esto garantiza que la información transmitida a través del túnel esté protegida contra el acceso no autorizado y la manipulación.
+
+### IPSEC
+IPsec es un protocolo de comunicación ampliamente utilizado para configurar conexiones seguras a través de una red. Este estándar establece las pautas y los mecanismos necesarios para asegurar que los paquetes de datos viajen de manera segura desde el origen hasta el destino. El objetivo principal de IPsec es garantizar la confidencialidad, la integridad y la autenticación de la información transmitida.
+
+El funcionamiento de IPsec se basa en la codificación y descodificación de los datos en el origen y el destino, respectivamente. Cuando un paquete de datos sale del origen, es encapsulado y cifrado utilizando algoritmos criptográficos robustos. Esta codificación garantiza que los datos permanezcan confidenciales durante su tránsito por la red, de modo que solo el destinatario legítimo pueda acceder a ellos.
+
+### VPN
+Las VPN son un tunel privado virtual (Virtual Private Network), esta establece una conexión segura y encriptada entre dos puntos de una red, a través de una red pública no confiable, como en nuestro caso la red que simula el Internet.  
+El túnel VPN IPsec garantiza la privacidad y la integridad de los datos transmitidos al crear una capa segura dentro de la red pública. Crea un canal de comunicación seguro entre los extremos del túnel basado en configuraciones que ya conocemos como los ACL, pero apoyándoos de otros servicios y componentes como:
+* ### ISAKMP          
+Este es un protocolo vital para el funcionamiento de la VPN, este se encarga de negociar los parametros de seguridad, autenticacion y cifrado entre los dispositivos, ademas de ofrecer una clave de cifrado. Este requiere una instalación especial en los routers ya que toca reiniciarlos una vez instalado. El comando del que nos apoyamos para esto fue
+ 
+`license boot module c2900 technology-package securityk9`
+ 
+* ### Transform Set 
+Define los algoritmos de cifrado, autenticación e integridad utilizados para proteger los datos transmitidos a través de una conexión VPN.
+ 
+* ###   Crypto Map
+Un Crypto Map es una estructura de configuración que se aplica a una interfaz de red en un router. Lo usamos para especificar los Transform Sets a utilizar, el par con el que trabaja (el otro peer del túnel) con los que se va a establecer la conexión segura y las ACLs (Access Control Lists) que controlan qué tráfico se va a proteger.
+ 
+* ### ACL
+Las reglas que ya conocemos para determinar que paquetes pueden acceder basado en su destino, origen por normas preestablecidas.
+
+La combinación de IPsec y el concepto de túnel VPN permite establecer conexiones seguras a través de redes no confiables, protegiendo la confidencialidad y la integridad de los datos transmitidos.
+
 ## 2 Servicios Adicionales
 ## 3 Validaciones SNMP
 Para verificar la configuración de la creación correcta del servicio SNMP nos fijamos en la configuración antes mencionada, pero igual demostrada en la siguiente imagen:
@@ -54,6 +80,16 @@ Como último ejemplo se mostrará un “get” desde un Pc en la intranet para s
 Como se puede observar el servicio de “get” fue correcto.
 
 ## 4 Validaciones IPsec VPN
+
+Para validar la configuración del tunel VPN con IPsec, debemos revisar como viaja el paquete y ver como se desarrolla por las capas del modelo OSI, por lo que enviamos un ping de Intranet Bogota a España, al cruzar por ISP debe usar del tunel protegido.  Para esto realizamos un PDU complejo y nos apoyamos del modo simulación.
+
+<img width="726" alt="desconocido" src="https://github.com/JuanParrado19/Lab-3-Redes2/assets/88839008/0ef1fc49-9e82-4729-b8b9-a59fdd6a86df">
+
+Inicialmente podemos observar como el paquete no se pierde y si logra hacer el ping, por lo que aun así al haber modificado el ya existente tunel la encriptación no genero ningún problema. 
+
+<img width="489" alt="desconocido" src="https://github.com/JuanParrado19/Lab-3-Redes2/assets/88839008/14667635-0ccb-46b0-94d1-b2e548087c11">
+
+Si vamos al router ISP_BOG podemos ver que cuando sale, define que usara Ipsec, lo encripta y lo manda por el serial que se configuro. Por lo que si funciona toda la configuración planteada y es segura en el Internet.
 
 ## 5 Conectividad Intranets
 
