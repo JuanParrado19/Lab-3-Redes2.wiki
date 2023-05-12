@@ -1,7 +1,7 @@
 # PROCEDIMIENTO
 
 ## 1. Modificaciones
-### a SNPM
+### a) SNPM
 Para que solo los departamentos de tecnología y vicepresidencia tengan acceso a gestionar su respetivo router mediante SNMP, primeramente, se debe configurar el servicio SNMP en cada router de borde de sus intranets, los cuales son: “R1_BOG” y “R1_ESP”, al configurarlos se escribe los siguientes 2 comandos:
 
 snmp-server community read RO
@@ -28,7 +28,7 @@ ipv6 traffic-filter BLOCK-SNMP in
 
 Para el caso de la intranet de España se realizará el mismo proceso pero realizando los cambios correspondientes a sus direcciones ipv6 como lo es 2001:1200:B5:1::/64 como la porción de red correspondiente a la vlan de tesorería.
 
-### b IPsec VPN
+### b) IPsec VPN
 Inicialmente se deben configurar de las un tunel VPN que use del protocolo Ipsec, aunque para la configuración de este se deben configurar algunos servicios externos,  en este caso lo que estamos buscando es que los paquetes de datos se encapsulen en paquetes IPsec, que contienen encabezados y cargas útiles cifrados y autenticados. Esto garantiza que la información transmitida a través del túnel esté protegida contra el acceso no autorizado y la manipulación.
 
 ### IPSEC
