@@ -270,5 +270,8 @@ Ocurre el mismo trayecto que con el Get, y tambien lo acepta sin problema alguno
 
 
 # CONCLUSIONES
+Para concluir hemos identificado que IPsec, las rutas preestablecidas y estáticas, la redistribución de protocolos de enrutamiento y el Tunneling son los protocolos más importantes para el desarrollo exitoso de este laboratorio. Su implementación ha asegurado la seguridad, conectividad y eficiencia en las comunicaciones, permitiendo llevar a cabo las actividades de forma satisfactoria y protegiendo la integridad de los datos en todo momento. 
+
+Ademas de que identificamos patrones que ya hemos desarrollado en otras redes, como el hecho de que cuando nuestros paquetes navegan por Internet deben estar asegurados, y para esto termina siendo muy útil una VPN ya que esta establece una conexión segura y encriptada entre dos puntos de una red, a través de una red pública no confiable, como la ya mencionada Internet.
 
 # REFERENCIAS
