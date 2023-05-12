@@ -56,6 +56,9 @@ Las reglas que ya conocemos para determinar que paquetes pueden acceder basado e
 La combinación de IPsec y el concepto de túnel VPN permite establecer conexiones seguras a través de redes no confiables, protegiendo la confidencialidad y la integridad de los datos transmitidos.
 
 ## 2 Servicios Adicionales
+
+Como servicio adicional, solo se podria mencionar las rutas estáticas del laboratorio anterior, ya que los demás servicios eran necesarios para el funcionamiento correcto de la red como se solicitaba.
+
 ## 3 Validaciones SNMP
 Para verificar la configuración de la creación correcta del servicio SNMP nos fijamos en la configuración antes mencionada, pero igual demostrada en la siguiente imagen:
  
@@ -175,6 +178,9 @@ Este pc como si forma parte de la vlan de tecnología si puede acceder al servic
 # RESULTADOS Y ANALISIS
 
 ## 1 Análisis para el correcto funcionamiento de la red empresarial
+
+Para los servicios de enrutamiento necesarios para el funcionamiento de la red empresarial, se configuraron OSPFv2, OSPFv3, EIGRP ipv4 y EIGRP ipv6. Estos servicios se configuran a partir de las interfaces de los demás routers y de la subred a la cual estén asignados los puertos seriales de estos routers, y funcionan para poder enrutar los paquetes entrantes y salientes de las intranets o los servicios de la zona DMZ. De igual manera y para mantener el control de la red se implementó SNMP en los router borde de cada intranet. Podemos ver también que hay un protocolo de Tunneling el cual se configura en los router borde para poder tener una conexión entre ipv4 e ipv6. También tenemos una ACL la cual nos permite controlar el tráfico que entra a la intranet. También en el túnel creado se implementó IPsec para poder encriptar el envió de paquetes entre diferentes vlans. Por último, el servicio adicional que implementamos de las rutas estáticas para el correcto funcionamiento de los paquetes los cuales no tenían una ruta por donde ir y fueran correctamente direccionados.
+
 ## 2. Análisis bidireccional con el servidor web (Puertos 80 y 443)
 
 Para el flujo bidireccional nos apoyamos de DPU complejos, en estos podíamos hacer un DPU hacia HTTP, o HTTPS dándonoslo la posibilidad de usar el modo simulación con DPUs en IPV6 con los puertos específicos, para esto debíamos especificar la dirección del servidor y la dirección del PC 1 o 2. 
