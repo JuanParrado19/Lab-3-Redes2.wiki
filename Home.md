@@ -262,9 +262,6 @@ Ocurre el mismo trayecto que con el Get, y tambien lo acepta sin problema alguno
 <img width="812" alt="desconocido" src="https://user-images.githubusercontent.com/88839008/236730356-68dcaafb-a608-4fab-88e3-9c29dec129a9.png">
 
 
-### PC2 y PC5
-De esta forma se comprueba el uso de SNMP y los filtros de accesos en funcionamiento con relación a los requerimientos del laboratorio. Ahora dejaremos demostraciones del funcionamiento del PC2 en la Red de Bogotá y el cómo no funciona el PC5 de España.
-
 
 # CONCLUSIONES
 
