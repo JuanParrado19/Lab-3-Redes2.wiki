@@ -275,3 +275,5 @@ Para concluir hemos identificado que IPsec, las rutas preestablecidas y estátic
 Ademas de que identificamos patrones que ya hemos desarrollado en otras redes, como el hecho de que cuando nuestros paquetes navegan por Internet deben estar asegurados, y para esto termina siendo muy útil una VPN ya que esta establece una conexión segura y encriptada entre dos puntos de una red, a través de una red pública no confiable, como la ya mencionada Internet.
 
 # REFERENCIAS
+
+danscourses. (2018, 22 febrero). Create an IPsec VPN tunnel using Packet Tracer - CCNA Security [Vídeo]. YouTube. https://www.youtube.com/watch?v=Z7LwU6H5IGE
